@@ -6,27 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('peminjamen', function (Blueprint $table) {
+        Schema::create('peminjaman', function (Blueprint $table) {
             $table->id();
             $table->string('nama_peminjam');
-            $table->string('judul buku');
+            $table->string('judul_buku');
             $table->date('tanggal_pinjam');
             $table->integer('lama_pinjam');
-            $table->date('tangal_jatuh_tempo'); 
+            $table->date('tanggal_jatuh_tempo'); 
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('peminjamen');
+        Schema::dropIfExists('peminjaman');
     }
 };
